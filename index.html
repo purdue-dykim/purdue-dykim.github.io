@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Doh Yon Kim · Computer Architecture, Purdue ECE</title>
+<meta name="description" content="Doh Yon Kim is a Ph.D. student at Purdue ECE working on computer architecture: memory reliability for AI hardware, neural processing units, and FPGA acceleration.">
+<meta name="author" content="Doh Yon Kim">
+<meta name="theme-color" content="#0d1513">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Doh Yon Kim · Computer Architecture, Purdue ECE">
+<meta property="og:description" content="AI hardware that stays correct at scale: memory error correction, neural processing units, and FPGA accelerators.">
+<meta property="og:image" content="assets/profile.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1513'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' text-anchor='middle' fill='%23e9a268'%3EK%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Doh Yon Kim",
+  "alternateName": "김도연",
+  "jobTitle": "Ph.D. Student",
+  "email": "mailto:kim5706@purdue.edu",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Purdue University",
+    "department": "Elmore Family School of Electrical and Computer Engineering"
+  },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Sungkyunkwan University" },
+  "knowsAbout": ["Computer architecture", "Error-correcting codes", "Neural processing units", "FPGA acceleration"],
+  "sameAs": ["https://www.linkedin.com/in/kimdohyon"]
+}
+</script>
+
+<style>
+/* ---------- Tokens ---------- */
+:root {
+  color-scheme: light dark;
+
+  --paper:  light-dark(oklch(0.978 0.007 95),  oklch(0.175 0.014 175));
+  --card:   light-dark(oklch(0.995 0.003 95),  oklch(0.215 0.016 175));
+  --ink:    light-dark(oklch(0.225 0.022 175), oklch(0.935 0.010 95));
+  --muted:  light-dark(oklch(0.455 0.018 175), oklch(0.735 0.014 140));
+  --rule:   light-dark(oklch(0.875 0.012 95),  oklch(0.315 0.018 175));
+  --copper: light-dark(oklch(0.505 0.125 48),  oklch(0.790 0.110 62));
+
+  /* The "die": a fixed dark surface used for the hero and the closing panel. */
+  --die:        oklch(0.165 0.018 175);
+  --die-ink:    oklch(0.945 0.012 95);
+  --die-muted:  oklch(0.745 0.016 140);
+  --die-rule:   oklch(0.300 0.020 175);
+  --die-copper: oklch(0.790 0.110 62);
+
+  --display: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --page: 72rem;
+  --gutter: clamp(1.25rem, 0.5rem + 3.5vw, 3rem);
+
+  accent-color: var(--copper);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+svg { display: block; }
+
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; border-radius: 3px; }
+::selection { background: var(--die-copper); color: var(--die); }
+
+.wrap { max-inline-size: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.78125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.skip {
+  position: absolute; inset-block-start: 0.5rem; inset-inline-start: 0.5rem; z-index: 30;
+  padding: 0.5rem 0.875rem; border-radius: 4px;
+  background: var(--die-ink); color: var(--die);
+  translate: 0 -300%;
+  &:focus { translate: 0 0; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-block-size: min(100svh, 58rem);
+  background: var(--die);
+  color: var(--die-ink);
+  overflow: clip;
+
+  & :focus-visible { outline-color: var(--die-copper); }
+  /* Auto margins shrink grid items to their content; keep the page column full width. */
+  & > .wrap { inline-size: 100%; }
+}
+
+.hero canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  inline-size: 100%;
+  block-size: 100%;
+  mask-image: radial-gradient(130% 115% at 88% 22%, #000 0%, rgb(0 0 0 / 0.55) 45%, rgb(0 0 0 / 0.1) 78%, transparent 100%);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+
+  & .mark { color: var(--die-muted); text-decoration: none; letter-spacing: 0.02em; text-transform: none; font-size: 0.9375rem; }
+  & ul { display: flex; gap: clamp(1rem, 0.4rem + 2vw, 2rem); }
+  & nav a {
+    display: block;
+    padding-block: 0.5rem;
+    color: var(--die-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    &:hover { color: var(--die-ink); }
+  }
+}
+
+.hero-body {
+  align-self: end;
+  padding-block: 3rem clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+}
+
+.eyebrow { color: var(--die-copper); }
+
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(3.75rem, 0.9rem + 12.5vw, 9.375rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  margin-block: 0.75rem 1.5rem;
+  & em { color: var(--die-copper); }
+}
+
+.tagline {
+  max-inline-size: 24ch;
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 1rem + 2.4vw, 2.75rem);
+  line-height: 1.15;
+  color: var(--die-ink);
+  text-wrap: balance;
+  & em { color: var(--die-copper); }
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 2rem;
+
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid var(--die-rule);
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+    &:hover { border-color: var(--die-copper); color: var(--die-copper); }
+  }
+  & a.primary {
+    background: var(--die-copper);
+    border-color: var(--die-copper);
+    color: var(--die);
+    &:hover { background: var(--die-ink); border-color: var(--die-ink); color: var(--die); }
+  }
+}
+
+.console {
+  position: absolute;
+  inset-block-end: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  inset-inline-end: var(--gutter);
+  text-align: end;
+  color: var(--die-muted);
+  pointer-events: none;
+  & output { display: block; font-size: 1.5rem; letter-spacing: 0.08em; color: var(--die-ink); }
+}
+
+/* ---------- Numbers ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block-end: 1px solid var(--rule);
+
+  & li {
+    padding: clamp(1.5rem, 1rem + 2vw, 2.75rem) clamp(1rem, 0.5rem + 1.5vw, 2rem);
+    border-inline-start: 1px solid var(--rule);
+    &:first-child { border-inline-start: 0; padding-inline-start: 0; }
+  }
+  & b {
+    display: block;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.75rem, 1.6rem + 3.6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    & small { font-size: 0.45em; color: var(--copper); margin-inline-start: 0.1em; letter-spacing: 0; }
+  }
+  & span { display: block; margin-block-start: 0.625rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; text-wrap: balance; }
+}
+
+/* Scoreboard: venue tabs */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-block-end: 1px solid var(--rule);
+
+  & button {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    position: relative;
+    padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem) clamp(0.5rem, 0.2rem + 1.2vw, 1.5rem) clamp(1rem, 0.8rem + 1vw, 1.75rem);
+    border-inline-start: 1px solid var(--rule);
+    transition: background-color 0.2s;
+    &:first-child { border-inline-start: 0; }
+    &:hover { background: color-mix(in oklch, var(--copper) 7%, transparent); }
+    &:focus-visible { outline: 2px solid var(--copper); outline-offset: -2px; }
+    &::after {
+      content: ""; position: absolute; inset-inline: 0; inset-block-end: -1px; block-size: 3px;
+      background: var(--copper); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.3s;
+    }
+    &[aria-selected="true"]::after { transform: scaleX(1); }
+    &[aria-selected="true"] b { color: var(--copper); }
+  }
+  & b {
+    display: block;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.5rem, 1.4rem + 4.2vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.2s;
+  }
+  & span { display: block; margin-block-start: 0.5rem; font-weight: 600; font-size: clamp(0.875rem, 0.7rem + 0.7vw, 1.25rem); }
+  & small { display: block; color: var(--muted); font-size: clamp(0.6875rem, 0.6rem + 0.3vw, 0.875rem); line-height: 1.3; }
+}
+.presslinks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: 1rem; }
+.presslinks a { padding: 0.3rem 0.75rem; border: 1px solid var(--rule); border-radius: 999px; font-size: 0.9375rem; text-decoration: none; color: var(--ink); }
+.presslinks a:hover { border-color: var(--ink); }
+.panel {
+  padding-block: 1.25rem 0;
+  min-block-size: 6.5rem;
+  &:not([hidden]) { animation: panel-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  & li { padding-block: 0.6rem; border-block-end: 1px solid var(--rule); font-weight: 500; }
+  & li:last-child { border-block-end: 0; }
+  & a { text-decoration-color: var(--rule); text-underline-offset: 0.2em; &:hover { color: var(--copper); } }
+  & span { display: block; font-weight: 400; color: var(--muted); font-size: 0.9375rem; }
+  & p { color: var(--muted); padding-block: 0.6rem; }
+}
+@keyframes panel-in { from { opacity: 0; translate: 0 0.5rem; } }
+
+/* ---------- Sections ---------- */
+.section { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) 0; }
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-block-end: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+
+  & .idx { color: var(--copper); font-size: 0.875rem; }
+  & h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* About */
+.about {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+
+  & img {
+    display: block;
+    inline-size: clamp(8.5rem, 5rem + 12vw, 13rem);
+    block-size: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 12%;
+    border-radius: 50%;
+    background: #fff;
+    outline: 1px solid var(--rule);
+    outline-offset: 0.5rem;
+  }
+  & p {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    max-inline-size: 30ch;
+    text-wrap: pretty;
+    & em { color: var(--copper); }
+  }
+  & .aside { margin-block-start: 1.25rem; font-family: var(--sans); font-size: 1rem; line-height: 1.55; color: var(--muted); max-inline-size: 52ch; }
+}
+
+/* Research cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 0.5rem + 1.5vw, 1.5rem);
+}
+
+.card > a {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+.card .more { display: inline-block; margin-block-start: 0.75rem; color: var(--copper); }
+.pubs .links { margin-block-start: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; color: var(--copper); & a { text-underline-offset: 0.2em; } }
+.pubs h3 a { text-decoration: none; &:hover { color: var(--copper); } }
+.card {
+  display: flex;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  overflow: clip;
+  transition: border-color 0.25s, translate 0.25s, box-shadow 0.25s;
+
+  &:hover {
+    border-color: var(--copper);
+    translate: 0 -4px;
+    box-shadow: 0 18px 40px -24px color-mix(in oklch, var(--copper) 55%, transparent);
+  }
+  & .art {
+    flex: 0 0 38%;
+    padding: 1.25rem 0 1.25rem 1.5rem;
+    color: var(--muted);
+    & svg { inline-size: 100%; block-size: auto; }
+  }
+  & .text { padding: 1.5rem; }
+  & .tag { color: var(--copper); }
+  & h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.875rem;
+    line-height: 1.1;
+    margin-block: 0.5rem 0.5rem;
+    text-wrap: balance;
+  }
+  & p { color: var(--muted); text-wrap: pretty; }
+}
+.art .cu { stroke: var(--copper); }
+.art .cu-fill { fill: var(--copper); }
+.art .face { fill: var(--card); }
+
+/* Goal */
+.goal {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 1.1rem + 2.8vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-inline-size: 24ch;
+  text-wrap: balance;
+  & em { color: var(--copper); }
+}
+.envs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block-start: clamp(2rem, 1rem + 3vw, 3.5rem);
+  border-block-start: 2px solid var(--ink);
+
+  & button {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    position: relative;
+    padding: 1.5rem 1.5rem 1.25rem 0;
+    transition: translate 0.25s;
+    &:hover { translate: 0 -3px; }
+    &:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; border-radius: 4px; }
+    &::before {
+      content: ""; position: absolute; inset-block-start: -0.4375rem; inset-inline-start: 0;
+      inline-size: 0.75rem; block-size: 0.75rem; border-radius: 50%;
+      background: var(--ink);
+      transition: box-shadow 0.25s;
+    }
+    &[aria-selected="true"]::before { box-shadow: 0 0 0 6px color-mix(in oklch, var(--copper) 28%, transparent); }
+    &[aria-selected="false"] { opacity: 0.6; }
+    &[aria-selected="false"]:hover { opacity: 1; }
+  }
+  & button.next::before { background: var(--paper); border: 2px solid var(--copper); }
+  & button.next:last-child::before { border-style: dashed; }
+  & span { color: var(--copper); }
+  & b {
+    display: block; font-family: var(--display); font-weight: 600;
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem); line-height: 1.05; letter-spacing: -0.03em;
+    margin-block: 0.4rem 0.4rem;
+  }
+  & button.next b { color: var(--copper); }
+  & button.next:last-child b { color: var(--muted); }
+  & i { display: block; font-style: normal; color: var(--muted); max-inline-size: 22ch; }
+}
+.envs + .panel, .envs ~ .panel { min-block-size: 0; padding-block-start: 0.25rem; font-size: 1.125rem; }
+
+/* Projects: a full-bleed dark band, one looping clip per project */
+.band {
+  margin-block-start: clamp(3.5rem, 2rem + 6vw, 7rem);
+  padding-block-end: clamp(3.5rem, 2rem + 6vw, 7rem);
+  background: var(--die);
+  color: var(--die-ink);
+  box-shadow: 0 0 0 100vmax var(--die);
+  clip-path: inset(0 -100vmax);
+  & .idx { color: var(--die-copper); }
+  & :focus-visible { outline-color: var(--die-copper); }
+}
+.feats { display: grid; gap: clamp(2.5rem, 1.5rem + 4vw, 5rem); }
+.feat {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+
+  &:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  &:nth-child(even) .clip { order: 2; }
+  & .clip {
+    display: block;
+    border-radius: 14px;
+    overflow: clip;
+    background: #fbfaf6;
+    box-shadow: 0 30px 80px -30px color-mix(in oklch, var(--die-copper) 45%, transparent), 0 0 0 1px var(--die-rule);
+    transition: translate 0.3s, box-shadow 0.3s;
+    &:hover { translate: 0 -6px; box-shadow: 0 40px 90px -28px color-mix(in oklch, var(--die-copper) 65%, transparent), 0 0 0 1px var(--die-copper); }
+  }
+  & video { display: block; inline-size: 100%; block-size: auto; }
+  & .tag { color: var(--die-copper); }
+  & h3 {
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem); line-height: 1; letter-spacing: -0.035em;
+    margin-block: 0.5rem 0.75rem;
+    & a { text-decoration: none; &:hover { color: var(--die-copper); } }
+  }
+  & .text > p { color: var(--die-muted); max-inline-size: 34ch; text-wrap: pretty; }
+  & .hit {
+    display: flex; align-items: baseline; gap: 0.75rem;
+    margin-block-start: 1.25rem; padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--die-rule);
+    & b {
+      font-family: var(--display); font-weight: 600; color: var(--die-ink);
+      font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); line-height: 1; letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+      & small { font-size: 0.45em; color: var(--die-copper); margin-inline-start: 0.1em; letter-spacing: 0; }
+    }
+    & span { font-size: 0.9375rem; line-height: 1.35; }
+  }
+  & .more {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-block-start: 1.25rem;
+    & a { color: var(--die-ink); text-underline-offset: 0.25em; text-decoration-color: var(--die-rule); }
+    & a:first-child { color: var(--die-copper); text-decoration: none; }
+    & a:hover { color: var(--die-copper); }
+  }
+}
+.band + .section { padding-block-start: clamp(3.5rem, 2rem + 6vw, 7rem); }
+
+/* Publications */
+.pubs li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  padding-block: 1.75rem;
+  border-block-start: 1px solid var(--rule);
+  &:last-child { border-block-end: 1px solid var(--rule); }
+
+  & .num { font-family: var(--display); font-weight: 500; font-size: 2.25rem; line-height: 1; color: var(--copper); }
+  & h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem); line-height: 1.12; text-wrap: balance; }
+  & .meta { margin-block-start: 0.5rem; color: var(--muted); font-size: 0.9375rem; & strong { color: var(--ink); font-weight: 600; } }
+  & .state { color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 0.25rem 0.75rem; white-space: nowrap; }
+  & .state.out { color: var(--copper); border-color: var(--copper); }
+  & .state.venue { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+  & .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; align-items: center; }
+}
+
+.patents {
+  margin-block-start: 1.5rem;
+  color: var(--muted);
+  max-inline-size: 62ch;
+  text-wrap: pretty;
+  & strong { color: var(--ink); font-weight: 600; }
+}
+
+/* Path (timeline) */
+.path { border-inline-start: 1px solid var(--rule); margin-inline-start: 0.3125rem; }
+.path li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  align-items: baseline;
+  padding: 0 0 2rem 2rem;
+  &:last-child { padding-block-end: 0; }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -0.34375rem;
+    inset-block-start: 0.45rem;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--muted);
+  }
+  &.now::before { background: var(--copper); border-color: var(--copper); box-shadow: 0 0 0 5px color-mix(in oklch, var(--copper) 22%, transparent); }
+
+  & .when { color: var(--muted); }
+  & h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.3; & span { font-weight: 400; color: var(--muted); } }
+  & p { margin-block-start: 0.25rem; color: var(--muted); max-inline-size: 58ch; text-wrap: pretty; }
+}
+
+/* Honors and toolkit */
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.duo h3 { color: var(--muted); margin-block-end: 1rem; font-weight: 500; }
+
+.honors li {
+  padding-block: 0.875rem;
+  border-block-start: 1px solid var(--rule);
+  & b { display: block; font-weight: 600; }
+  & span { color: var(--muted); font-size: 0.9375rem; }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  & li {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+}
+
+/* Contact panel */
+.contact {
+  margin-block-start: clamp(3.5rem, 2rem + 6vw, 7rem);
+  background: var(--die);
+  color: var(--die-ink);
+  & :focus-visible { outline-color: var(--die-copper); }
+
+  & .wrap { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) 2.5rem; }
+  & .idx { color: var(--die-copper); }
+  & h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.75rem, 1.2rem + 7vw, 6.875rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin-block: 0.75rem 0.5rem;
+  }
+  & .mail {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 0.8rem + 4.4vw, 4.375rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-block-end: 2rem;
+    & a {
+      color: var(--die-copper);
+      text-decoration-thickness: 0.03em;
+      text-underline-offset: 0.12em;
+      text-decoration-color: color-mix(in oklch, var(--die-copper) 40%, transparent);
+      transition: text-decoration-color 0.2s;
+      &:hover { text-decoration-color: currentColor; }
+    }
+  }
+  & address { font-style: normal; color: var(--die-muted); max-inline-size: 44ch; }
+  & .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-block-start: clamp(3rem, 8vw, 6rem);
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--die-rule);
+    color: var(--die-muted);
+    & a:hover { color: var(--die-ink); }
+  }
+}
+
+/* ---------- Narrow screens ---------- */
+@media (width < 56rem) {
+  .feat, .feat:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+  .feat:nth-child(even) .clip { order: 0; }
+  .envs { grid-template-columns: minmax(0, 1fr); border-block-start: 0; border-inline-start: 2px solid var(--ink); }
+  .envs button { padding: 0 0 1.75rem 1.5rem; }
+  .envs button::before { inset-block-start: 0.35rem; inset-inline-start: -0.4375rem; }
+  .duo { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (width < 40rem) {
+  .tabs small { display: none; }
+  .tabs span { font-size: 0.75rem; overflow-wrap: normal; }
+  .tabs button { padding-inline: 0.4rem; text-align: center; }
+  .topbar .mark { display: none; }
+  .topbar ul { gap: 1rem; }
+  .console { display: none; }
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .card > a { flex-direction: column; align-items: stretch; }
+  .card .art { flex: none; padding: 1.25rem 1.25rem 0; max-inline-size: 16rem; }
+  .pubs li { grid-template-columns: minmax(0, 1fr); }
+  .pubs .pills { justify-content: flex-start; }
+  .path li { grid-template-columns: minmax(0, 1fr); padding-inline-start: 1.5rem; }
+}
+
+/* ---------- Motion (progressive enhancement) ---------- */
+.progress { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .hero h1, .hero .eyebrow, .hero .tagline, .hero .cta {
+    animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .hero h1 { animation-delay: 0.08s; }
+  .hero .tagline { animation-delay: 0.2s; }
+  .hero .cta { animation-delay: 0.32s; }
+  @keyframes settle { from { opacity: 0; translate: 0 1.5rem; } }
+
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      display: block;
+      position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 20;
+      block-size: 2px;
+      background: var(--die-copper);
+      transform-origin: 0 50%;
+      animation: grow-progress auto linear;
+      animation-timeline: scroll(root);
+    }
+    @keyframes grow-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .tabs button, .feat, .envs button, .goal, .pubs li, .path li, .about, .duo > * {
+      animation: rise auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(2rem); } }
+  }
+}
+
+@media print {
+  .hero canvas, .console, .progress, .skip, .topbar nav, .cta { display: none; }
+  .hero { min-block-size: 0; }
+  .hero, .contact { background: none; color: #000; }
+  .hero h1 em, .contact .mail a, .eyebrow { color: #000; }
+  .card, .pubs li, .path li { break-inside: avoid; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress"></div>
+
+<header class="hero" id="top">
+  <canvas id="array" aria-hidden="true"></canvas>
+
+  <div class="wrap topbar">
+    <a class="mark" href="#top" lang="ko">김도연</a>
+    <nav class="mono" aria-label="Sections">
+      <ul>
+        <li><a href="#goal">Goal</a></li>
+        <li><a href="#research">Projects</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#path">Path</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap hero-body">
+    <p class="mono eyebrow">Ph.D. student · Purdue ECE · Future RAS architect</p>
+    <h1>Doh Yon <em>Kim</em></h1>
+    <p class="tagline">I catch errors in chips. My goal: <em>RAS architect</em> for every environment.</p>
+    <ul class="cta">
+      <li><a class="primary" href="mailto:kim5706@purdue.edu">Email me</a></li>
+      <li><a href="#papers">Papers</a></li>
+      <li><a href="https://www.linkedin.com/in/kimdohyon" rel="me noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+
+  <p class="mono console" aria-hidden="true">
+    <output id="count">0000</output>
+    bit errors corrected · click to inject one
+  </p>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="board">
+      <div class="tabs" role="tablist" aria-label="Papers, patents and press">
+        <button role="tab" id="t-isca" aria-controls="p-isca" aria-selected="true"><b>1</b><span>ISCA</span><small>under review</small></button>
+        <button role="tab" id="t-micro" aria-controls="p-micro" aria-selected="false" tabindex="-1"><b>0</b><span>MICRO</span><small>not yet</small></button>
+        <button role="tab" id="t-hpca" aria-controls="p-hpca" aria-selected="false" tabindex="-1"><b>0</b><span>HPCA</span><small>not yet</small></button>
+        <button role="tab" id="t-others" aria-controls="p-others" aria-selected="false" tabindex="-1"><b>2</b><span>Others</span><small>1 published</small></button>
+        <button role="tab" id="t-patent" aria-controls="p-patent" aria-selected="false" tabindex="-1"><b>7</b><span>Patents</span><small>filed</small></button>
+        <button role="tab" id="t-press" aria-controls="p-press" aria-selected="false" tabindex="-1"><b>13</b><span>Press</span><small>articles</small></button>
+      </div>
+      <div class="panel" role="tabpanel" id="p-isca" aria-labelledby="t-isca" tabindex="0">
+        <ul>
+          <li>Error correction for 3D-stacked DRAM<span>Under review · details after the review ends</span></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-micro" aria-labelledby="t-micro" tabindex="0" hidden>
+        <p>Nothing here yet. This is a target.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p-hpca" aria-labelledby="t-hpca" tabindex="0" hidden>
+        <p>Nothing here yet. This is a target.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p-others" aria-labelledby="t-others" tabindex="0" hidden>
+        <ul>
+          <li><a href="projects/uav-nas/index.html">UAV-NAS: UAV Identification on FPGAs via Neural Architecture Search</a><span>IEEE Transactions on Industrial Informatics · 2026 · published</span></li>
+          <li><a href="projects/tailor/index.html">TAILOR: Target-Aware Inference for LLMs on Right-Sized FPGA</a><span>IEEE Transactions on Industrial Informatics · under review</span></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-patent" aria-labelledby="t-patent" tabindex="0" hidden>
+        <ul>
+          <li>Error detection using polynomial factorization<span>Filed Sep. 2, 2026 · KR 10-2026-0166286</span></li>
+          <li>Memory controller with a built-in test circuit<span>Filed Sep. 30, 2026 · KR 10-2026-0187540</span></li>
+          <li>Runtime-configurable correction and detection trade-off<span>Filed Sep. 2, 2026 · KR 10-2026-0166089</span></li>
+          <li>Memory controller error processing method<span>Filed Aug. 26, 2026 · KR 10-2026-0160980</span></li>
+          <li>Memory controller error processing and system<span>Filed Aug. 26, 2026 · KR 10-2026-0160979</span></li>
+          <li>Multi-bit error correction with iterative CRC decoding<span>Filed Aug. 26, 2026 · KR 10-2026-0160978</span></li>
+          <li>FPGA-based energy-efficient UAV identification via neural architecture search<span>Filed Oct. 2025 · KR 10-2025-0078901</span></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-press" aria-labelledby="t-press" tabindex="0" hidden>
+        <p class="presslinks"><a href="https://edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=04565766645519112" rel="noopener">Edaily</a> <a href="https://www.etoday.co.kr/news/view/2608345" rel="noopener">eToday</a> <a href="https://news.nate.com/view/20260728n25336" rel="noopener">Newsis (via Nate)</a> <a href="http://www.usline.kr/news/articleView.html?idxno=34353" rel="noopener">Usline</a> <a href="http://www.dailysmart.co.kr/news/articleView.html?idxno=127502" rel="noopener">Smart Economy</a> <a href="https://www.veritas-a.com/news/articleView.html?idxno=621231" rel="noopener">Veritas Alpha</a> <a href="https://www.lecturernews.com/news/articleView.html?idxno=208016" rel="noopener">Korea Lecturer News</a> <a href="https://www.enewstoday.co.kr/news/articleView.html?idxno=2453401" rel="noopener">eNews Today</a> <a href="https://techxplore.com/news/2026-08-power-ai-chip-drone-identification.html" rel="noopener">TechXplore</a> <a href="https://www.eurekalert.org/news-releases/1139098" rel="noopener">EurekAlert</a> <a href="https://knowridge.com/2026/08/new-low-power-ai-chip-could-identify-drones-while-using-88-less-energy/" rel="noopener">Knowridge</a> <a href="https://www.miragenews.com/skku-undergrad-innovates-drone-ai-id-1723143/" rel="noopener">Mirage News</a> <a href="https://bioengineer.org/sungkyunkwan-university-student-develops-semiconductor-technology-for-ai-drone-identification/" rel="noopener">Bioengineer.org</a></p>
+        <ul>
+          <li><a href="projects/uav-nas/index.html">UAV-NAS: UAV Identification on FPGAs via Neural Architecture Search</a><span>The paper all 13 articles cover · IEEE Transactions on Industrial Informatics · 2026</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="section" id="goal" aria-labelledby="goal-h">
+      <header class="sec-head"><span class="mono idx">00</span><h2 id="goal-h">The goal</h2></header>
+      <p class="goal">To become a <em>RAS architect</em>: the person who catches a chip's errors, in whatever environment it runs.</p>
+      <div class="envs" role="tablist" aria-label="Environments">
+        <button role="tab" id="e-dc" aria-controls="ep-dc" aria-selected="true"><span class="mono">Now</span><b>Datacenter</b><i>Error correction for new 3D-stacked memory</i></button>
+        <button role="tab" class="next" id="e-em" aria-controls="ep-em" aria-selected="false" tabindex="-1"><span class="mono">Maybe</span><b>Embedded</b><i>Reliability on small, low-power chips</i></button>
+        <button role="tab" class="next" id="e-sp" aria-controls="ep-sp" aria-selected="false" tabindex="-1"><span class="mono">To be</span><b>Space</b><i>Chips that survive radiation</i></button>
+      </div>
+      <div class="panel" role="tabpanel" id="ep-dc" aria-labelledby="e-dc" tabindex="0">
+        <p>What I work on today: error correction for 3D-stacked DRAM (paper under review) and six patent applications on memory error correction.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="ep-em" aria-labelledby="e-em" tabindex="0" hidden>
+        <p>A possible next step. <a href="projects/uav-nas/index.html">UAV-NAS</a> and <a href="projects/tailor/index.html">TAILOR</a> already taught me to build for small boards.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="ep-sp" aria-labelledby="e-sp" tabindex="0" hidden>
+        <p>Not started. The long-term target.</p>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-h">
+      <header class="sec-head"><span class="mono idx">01</span><h2 id="about-h">Hello</h2></header>
+      <div class="about">
+        <img src="assets/profile.jpg" width="413" height="531" alt="Portrait of Doh Yon Kim" loading="lazy" decoding="async">
+        <div>
+          <p>Memory fails quietly. I design the <em>error correction</em> and accelerators that let AI chips keep going anyway.</p>
+          <p class="aside">First-year Ph.D. student at Purdue's Elmore Family School of ECE, advised by Prof. Younghyun Kim. Previously at Sungkyunkwan University and Rebellions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="research" aria-labelledby="research-h">
+      <header class="sec-head"><span class="mono idx">02</span><h2 id="research-h">Projects</h2></header>
+      <ul class="feats">
+        <li class="feat">
+          <a class="clip" href="projects/tailor/index.html" aria-label="TAILOR project page">
+            <video muted loop playsinline preload="none" poster="projects/tailor/media/how.jpg" width="1800" height="812"><source src="projects/tailor/media/how.mp4" type="video/mp4"></video>
+          </a>
+          <div class="text">
+            <p class="mono tag">Under review · IEEE TII</p>
+            <h3><a href="projects/tailor/index.html">TAILOR</a></h3>
+            <p>Give it an FPGA board. It generates a language-model accelerator that fits.</p>
+            <p class="hit"><b>174<small>tok/s</small></b><span>at 29.3 W on an Alveo U50</span></p>
+            <p class="mono more"><a href="projects/tailor/index.html">Project page →</a><a href="https://github.com/ethan-wst/TAILOR" rel="noopener">Code</a></p>
+          </div>
+        </li>
+        <li class="feat">
+          <a class="clip" href="projects/uav-nas/index.html" aria-label="UAV-NAS project page">
+            <video muted loop playsinline preload="none" poster="projects/uav-nas/media/how.jpg" width="1800" height="792"><source src="projects/uav-nas/media/how.mp4" type="video/mp4"></video>
+          </a>
+          <div class="text">
+            <p class="mono tag">Published · IEEE TII 2026</p>
+            <h3><a href="projects/uav-nas/index.html">UAV-NAS</a></h3>
+            <p>A searched network names the drone from raw radio, on a $249 FPGA.</p>
+            <p class="hit"><b>88.7<small>%</small></b><span>less energy than a CPU</span></p>
+            <p class="mono more"><a href="projects/uav-nas/index.html">Project page →</a><a href="https://ieeexplore.ieee.org/document/11503885/" rel="noopener">Paper</a><a href="https://github.com/KimDohYon/UAVNAS" rel="noopener">Code</a></p>
+          </div>
+        </li>
+        <li class="feat">
+          <a class="clip" href="projects/hls4skku/index.html" aria-label="HLS4SKKU project page">
+            <video muted loop playsinline preload="none" poster="projects/hls4skku/media/how.jpg" width="1800" height="652"><source src="projects/hls4skku/media/how.mp4" type="video/mp4"></video>
+          </a>
+          <div class="text">
+            <p class="mono tag">Open course · SKKU 2025</p>
+            <h3><a href="projects/hls4skku/index.html">HLS4SKKU</a></h3>
+            <p>From a vector multiply to a language model on an FPGA, all in C++.</p>
+            <p class="hit"><b>5<small>labs</small></b><span>open on GitHub</span></p>
+            <p class="mono more"><a href="projects/hls4skku/index.html">Project page →</a><a href="https://github.com/KimDohYon/HLS4SKKU" rel="noopener">Code</a></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="papers" aria-labelledby="papers-h">
+      <header class="sec-head"><span class="mono idx">03</span><h2 id="papers-h">Papers</h2></header>
+      <ol class="pubs">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <div>
+            <h3>Error correction for 3D-stacked DRAM</h3>
+            <p class="meta"><strong>Doh Yon Kim</strong> et al. · title and details after the review ends</p>
+          </div>
+          <span class="pills"><span class="mono state venue">ISCA</span><span class="mono state">Under review</span></span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <div>
+            <h3><a href="projects/tailor/index.html">TAILOR: Target-Aware Inference for LLMs on Right-Sized FPGA</a></h3>
+            <p class="meta"><strong>Doh Yon Kim</strong>, Ethan R. West, Chul-Ho Lee · <cite>IEEE Transactions on Industrial Informatics</cite></p>
+            <p class="mono links"><a href="projects/tailor/index.html">Project</a> <a href="https://github.com/ethan-wst/TAILOR" rel="noopener">Code</a></p>
+          </div>
+          <span class="pills"><span class="mono state venue">IEEE TII</span><span class="mono state">Under review</span></span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <div>
+            <h3><a href="projects/uav-nas/index.html">UAV-NAS: UAV Identification on FPGAs via Neural Architecture Search</a></h3>
+            <p class="meta"><strong>Doh Yon Kim</strong>, Jiwon Kang, Chul-Ho Lee, Wansu Lim · <cite>IEEE Transactions on Industrial Informatics</cite> 22(8)</p>
+            <p class="mono links"><a href="projects/uav-nas/index.html">Project</a> <a href="https://ieeexplore.ieee.org/document/11503885/" rel="noopener">Paper</a> <a href="https://github.com/KimDohYon/UAVNAS" rel="noopener">Code</a> <a href="projects/uav-nas/index.html#press">Press ×13</a></p>
+          </div>
+          <span class="pills"><span class="mono state venue">IEEE TII</span><span class="mono state out">2026</span></span>
+        </li>
+      </ol>
+      <p class="patents"><strong>Patents.</strong> Seven Korean applications filed as first inventor, none granted yet: six on memory error correction (Aug. 26, Sep. 2 and Sep. 30, 2026) and one on FPGA-based UAV identification (Oct. 2025).</p>
+    </section>
+
+    <section class="section" id="path" aria-labelledby="path-h">
+      <header class="sec-head"><span class="mono idx">04</span><h2 id="path-h">Path</h2></header>
+      <ol class="path">
+        <li class="now">
+          <span class="mono when">2026 – now</span>
+          <div>
+            <h3>Purdue University <span>· Ph.D., Graduate Research Assistant</span></h3>
+            <p>Error correction for 3D-stacked DRAM.</p>
+          </div>
+        </li>
+        <li>
+          <span class="mono when">2025 – 2026</span>
+          <div>
+            <h3>Rebellions <span>· Hardware Engineer Intern</span></h3>
+            <p>SRAM compiler and deadlock-free routing adopted for a datacenter NPU; SHA-512 accelerator with 14.2% better performance per watt than an RTX 4080.</p>
+          </div>
+        </li>
+        <li>
+          <span class="mono when">2022 – 2024</span>
+          <div>
+            <h3>KATUSA, U.S. Army <span>· Sergeant, CBRN NCOIC</span></h3>
+            <p>Liaison and interpreter between U.S. defense agencies and the Republic of Korea military.</p>
+          </div>
+        </li>
+        <li>
+          <span class="mono when">2020 – 2026</span>
+          <div>
+            <h3>Sungkyunkwan University <span>· B.S., Undergraduate Researcher</span></h3>
+            <p>FPGA acceleration for neural networks and language models in the Intelligent Signal Processing Lab.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="more-h">
+      <header class="sec-head"><span class="mono idx">05</span><h2 id="more-h">Honors &amp; tools</h2></header>
+      <div class="duo">
+        <div>
+          <h3 class="mono">Honors</h3>
+          <ul class="honors">
+            <li><b>Joint Service Achievement Medal</b><span>Commander, UNC/CFC/USFK · 2024</span></li>
+            <li><b>Finalist, Creative Innovation Research Program</b><span>Sungkyunkwan University · 2025</span></li>
+            <li><b>Finalist, Co-Deep Learning Project</b><span>Sungkyunkwan University · 2025</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mono">Toolkit</h3>
+          <ul class="chips">
+            <li>SystemVerilog</li><li>Verilog</li><li>C/C++</li><li>Python</li><li>CUDA</li><li>OpenCL</li><li>Tcl</li>
+            <li>Vivado</li><li>Vitis HLS</li><li>Synopsys VCS</li><li>Verdi</li><li>PyTorch</li>
+            <li>Alveo U250</li><li>Zynq</li><li>ASIC flow</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="mono idx">06 · Contact</p>
+    <h2>Say hello.</h2>
+    <p class="mail"><a href="mailto:kim5706@purdue.edu">kim5706@purdue.edu</a></p>
+    <address>Elmore Family School of Electrical and Computer Engineering, Purdue University, West Lafayette, IN 47907</address>
+    <div class="foot mono">
+      <p>© 2026 Doh Yon Kim</p>
+      <p><a href="https://www.linkedin.com/in/kimdohyon" rel="me noopener">LinkedIn</a> · Updated Dec 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Hero: a live memory array. Bits flip, get located along their row and column, and are corrected. */
+(() => {
+  const hero = document.getElementById('top');
+  const canvas = document.getElementById('array');
+  const out = document.getElementById('count');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CELL = 26, BASE = '236,229,215', COPPER = '233,162,104', MINT = '134,224,191';
+  const T_FLIP = 450, T_FIND = 800, T_FIX = 650, T_ALL = T_FLIP + T_FIND + T_FIX;
+
+  const base = document.createElement('canvas');
+  const bctx = base.getContext('2d');
+  let w = 0, h = 0, cols = 0, rows = 0, bits = [], events = [], fixed = 0;
+  let pointer = null, visible = true, raf = 0, nextAuto = 0;
+
+  const font = () => `500 13px ${getComputedStyle(document.documentElement).getPropertyValue('--mono')}`;
+  const bit = (c, r) => bits[r * cols + c];
+
+  function put(g, c, r, ch, color, alpha) {
+    g.fillStyle = `rgba(${color},${alpha})`;
+    g.fillText(ch, c * CELL + CELL / 2, r * CELL + CELL / 2);
+  }
+
+  function resize() {
+    const box = hero.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = box.width; h = box.height;
+    cols = Math.ceil(w / CELL); rows = Math.ceil(h / CELL);
+    bits = Array.from({ length: cols * rows }, () => (Math.random() < 0.5 ? 0 : 1));
+    for (const [cv, g] of [[canvas, ctx], [base, bctx]]) {
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.font = font(); g.textAlign = 'center'; g.textBaseline = 'middle';
+    }
+    bctx.clearRect(0, 0, w, h);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) put(bctx, c, r, bit(c, r), BASE, 0.2);
+    events = [];
+    if (still) for (let i = 0; i < 4; i++) events.push({ c: (Math.random() * cols) | 0, r: (Math.random() * rows) | 0, t0: -200 });
+    draw(0);
+  }
+
+  function inject(c, r, now) {
+    if (c < 0 || r < 0 || c >= cols || r >= rows || events.length > 14) return;
+    events.push({ c, r, t0: now });
+  }
+
+  function draw(now) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(base, 0, 0, w, h);
+
+    if (pointer) {
+      const R = 120, pc = (pointer.x / CELL) | 0, pr = (pointer.y / CELL) | 0, n = Math.ceil(R / CELL);
+      for (let r = Math.max(0, pr - n); r <= Math.min(rows - 1, pr + n); r++)
+        for (let c = Math.max(0, pc - n); c <= Math.min(cols - 1, pc + n); c++) {
+          const d = Math.hypot(c * CELL + CELL / 2 - pointer.x, r * CELL + CELL / 2 - pointer.y);
+          if (d < R) put(ctx, c, r, bit(c, r), BASE, 0.75 * (1 - d / R) ** 1.5);
+        }
+    }
+
+    for (const e of events) {
+      const t = still ? 100 : now - e.t0;
+      const x = e.c * CELL + CELL / 2, y = e.r * CELL + CELL / 2;
+      const good = bit(e.c, e.r), bad = good ^ 1;
+      ctx.clearRect(e.c * CELL, e.r * CELL, CELL, CELL);
+
+      if (t < T_FLIP + T_FIND) {
+        if (t >= T_FLIP) {
+          const p = (t - T_FLIP) / T_FIND, span = 16, front = span * (1 - p);
+          for (let k = 1; k <= span; k++) {
+            const a = Math.max(0, 1 - Math.abs(k - front) / 3) * 0.9;
+            if (!a) continue;
+            for (const [c, r] of [[e.c - k, e.r], [e.c + k, e.r], [e.c, e.r - k], [e.c, e.r + k]])
+              if (c >= 0 && r >= 0 && c < cols && r < rows) put(ctx, c, r, bit(c, r), COPPER, a);
+          }
+        }
+        ctx.shadowColor = `rgba(${COPPER},0.9)`; ctx.shadowBlur = 14;
+        put(ctx, e.c, e.r, bad, COPPER, 1);
+        ctx.shadowBlur = 0;
+      } else {
+        const q = Math.min(1, (t - T_FLIP - T_FIND) / T_FIX);
+        ctx.strokeStyle = `rgba(${MINT},${0.8 * (1 - q)})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(x, y, CELL * (0.5 + q * 1.5), 0, Math.PI * 2); ctx.stroke();
+        put(ctx, e.c, e.r, good, MINT, 1 - q * 0.6);
+      }
+    }
+  }
+
+  function frame(now) {
+    raf = 0;
+    if (!visible) return;
+    const before = events.length;
+    events = events.filter(e => now - e.t0 < T_ALL);
+    if (events.length !== before) {
+      fixed += before - events.length;
+      out.textContent = String(fixed).padStart(4, '0');
+    }
+    if (now > nextAuto) {
+      inject((Math.random() * cols) | 0, (Math.random() * rows) | 0, now);
+      nextAuto = now + 500 + Math.random() * 900;
+    }
+    draw(now);
+    raf = requestAnimationFrame(frame);
+  }
+  const start = () => { if (!still && !raf && visible) raf = requestAnimationFrame(frame); };
+
+  const boot = () => {
+    resize();
+    if (still) return;
+    new ResizeObserver(resize).observe(hero);
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting && !document.hidden; start(); }).observe(hero);
+    document.addEventListener('visibilitychange', () => { visible = !document.hidden; start(); });
+    hero.addEventListener('pointermove', ev => {
+      const b = hero.getBoundingClientRect();
+      pointer = { x: ev.clientX - b.left, y: ev.clientY - b.top };
+    });
+    hero.addEventListener('pointerleave', () => { pointer = null; });
+    hero.addEventListener('click', ev => {
+      if (ev.target.closest('a')) return;
+      const b = hero.getBoundingClientRect();
+      inject(((ev.clientX - b.left) / CELL) | 0, ((ev.clientY - b.top) / CELL) | 0, performance.now());
+    });
+    start();
+  };
+
+  (document.fonts?.ready ?? Promise.resolve()).then(boot, boot);
+})();
+</script>
+
+<script>
+/* Project clips play only while on screen; headline numbers count up once. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const clips = new IntersectionObserver(es => {
+    for (const e of es) e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause();
+  }, { threshold: 0.35 });
+  document.querySelectorAll('.feat video').forEach(v => clips.observe(v));
+
+  const nums = new IntersectionObserver(es => {
+    for (const e of es) {
+      if (!e.isIntersecting) continue;
+      nums.unobserve(e.target);
+      const node = e.target.firstChild, end = parseFloat(node.nodeValue), dec = (node.nodeValue.split('.')[1] || '').length;
+      const t0 = performance.now();
+      const step = now => {
+        const p = Math.min(1, (now - t0) / 1100), ease = 1 - (1 - p) ** 3;
+        node.nodeValue = (end * ease).toFixed(dec);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.tabs b, .hit b').forEach(b => nums.observe(b));
+})();
+</script>
+
+<script>
+/* Tabs: the venue scoreboard and the environment timeline. Click, or use the arrow keys. */
+for (const list of document.querySelectorAll('[role="tablist"]')) {
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  const select = (tab, focus) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      select(tabs[(i + d + tabs.length) % tabs.length], true);
+    });
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>HLS4SKKU · Learn FPGA AI Acceleration in Five Labs</title>
+<meta name="description" content="HLS4SKKU is an open course of five high-level synthesis labs, from a vector multiply to a language model on an FPGA.">
+<meta name="theme-color" content="#0d1513">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body>
+
+<header class="phead">
+  <div class="wrap topbar mono">
+    <a href="../../index.html">← Doh Yon Kim</a>
+    <ul>
+      <li><a href="../tailor/index.html">TAILOR</a></li>
+      <li><a href="../uav-nas/index.html">UAV-NAS</a></li>
+    </ul>
+  </div>
+  <div class="wrap ptitle">
+    <p class="mono venue">Open course material · Sungkyunkwan University · 2025</p>
+    <h1><em>HLS4SKKU</em>: FPGA AI acceleration in five labs</h1>
+    <p class="authors"><b>Doh Yon Kim</b><br>Finalist, Co-Deep Learning Project, Sungkyunkwan University</p>
+    <div class="btns">
+      <a class="primary" href="https://github.com/KimDohYon/HLS4SKKU" rel="noopener">Code</a>
+      <a href="#labs">The labs</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="lede">From a vector multiply to a language model, written in <em>C++</em> and run on an FPGA.</p>
+
+  <section class="sec">
+    <h2>Why</h2>
+    <p>FPGAs are efficient for AI, but hardware description languages keep most students out. High-level synthesis turns C++ into hardware, so the labs start from code students can already read. The lab guides are written in Korean.</p>
+  </section>
+
+  <section class="sec" id="labs">
+    <h2>The labs</h2>
+
+    <figure class="fig">
+      <video autoplay loop muted playsinline preload="metadata" poster="media/how.jpg" width="1800" aria-label="Animated ladder of the five labs, each one step higher: vector multiply, attention layer, sparse matrix multiply, convolutional network, language model">
+        <source src="media/how.mp4" type="video/mp4">
+      </video>
+    </figure>
+
+    <ol class="steps">
+      <li><span><b>Foundation of Design</b> · the Vitis HLS flow, end to end</span></li>
+      <li><span><b>Understanding Architecture</b> · an attention layer with pipelining</span></li>
+      <li><span><b>Thinking in Optimization</b> · sparse matrix multiplication</span></li>
+      <li><span><b>Building Complete Systems</b> · a CNN from reusable layer headers</span></li>
+      <li><span><b>Challenging Advanced Models</b> · LLaMA 2 across CPU, GPU and FPGA</span></li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <h2>Where it led</h2>
+    <p>Lab 4 shares its CNN layer library with <a href="../uav-nas/index.html">UAV-NAS</a>. The language-model work in Lab 5 continued in <a href="../tailor/index.html">TAILOR</a>.</p>
+  </section>
+
+</main>
+
+<footer class="pfoot">
+  <div class="wrap mono">
+    <p>© 2026 Doh Yon Kim · Purdue ECE</p>
+    <p><a href="../../index.html">Home</a> · <a href="mailto:kim5706@purdue.edu">Email</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

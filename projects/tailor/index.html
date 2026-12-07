@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>TAILOR · Target-Aware Inference for LLMs on Right-Sized FPGA</title>
+<meta name="description" content="TAILOR reads an FPGA board's spec and generates a language-model accelerator sized for that board.">
+<meta name="theme-color" content="#0d1513">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body>
+
+<header class="phead">
+  <div class="wrap topbar mono">
+    <a href="../../index.html">← Doh Yon Kim</a>
+    <ul>
+      <li><a href="../uav-nas/index.html">UAV-NAS</a></li>
+      <li><a href="../hls4skku/index.html">HLS4SKKU</a></li>
+    </ul>
+  </div>
+  <div class="wrap ptitle">
+    <p class="mono venue">IEEE Transactions on Industrial Informatics · under review</p>
+    <h1><em>TAILOR</em>: Target-Aware Inference for LLMs on Right-Sized FPGA</h1>
+    <p class="authors"><b>Doh Yon Kim</b>, Ethan R. West, Chul-Ho Lee</p>
+    <div class="btns">
+      <a class="primary" href="https://github.com/ethan-wst/TAILOR" rel="noopener">Code</a>
+      <span>Paper · after review</span>
+      <a href="#how">How it works</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="lede">Give it a board. Get a language-model accelerator that <em>fits</em>.</p>
+
+  <section class="sec">
+    <h2>The problem</h2>
+    <p>Factories want language models that run on site, on hardware they already have. FPGA boards differ so much in memory and logic that <b>one fixed design cannot serve them all</b>.</p>
+  </section>
+
+  <section class="sec" id="how">
+    <h2>How it works</h2>
+    <p>TAILOR takes a board spec and a fine-tuned 110M-parameter model, picks the largest design that fits, and writes the hardware for it.</p>
+
+    <figure class="fig">
+      <video autoplay loop muted playsinline preload="metadata" poster="media/how.jpg" width="1800" aria-label="Animated diagram of the TAILOR flow: a board spec and a model go in, the selection stage rejects a four-lane design and keeps a two-lane one, the generation stage writes the kernel and configuration files, and the build produces a bitstream that runs at 174 tokens per second">
+        <source src="media/how.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </section>
+
+  <section class="sec">
+    <h2>Memory decides the shape</h2>
+    <p>With HBM, TAILOR adds parallel <b>lanes</b> inside one compute unit. With several DDR banks, it places <b>one unit per bank</b>. With a single DDR port, it merges everything into one stream.</p>
+    <figure class="fig">
+      <video autoplay loop muted playsinline preload="metadata" poster="media/memory.jpg" width="1800" height="832" aria-label="On an HBM board parallel lanes feed one compute unit; on a DDR board each memory bank gets its own compute unit">
+        <source src="media/memory.mp4" type="video/mp4">
+      </video>
+      <figcaption>Lane scaling on HBM, replication on DDR.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec">
+    <h2>Results</h2>
+    <ul class="stats">
+      <li><b>174<small>tok/s</small></b><span>on an Alveo U50 at 29.3 W</span></li>
+      <li><b>4<small>×</small></b><span>the tokens per joule of an optimized H200 GPU</span></li>
+      <li><b>3</b><span>boards from one flow: U50, U250, KV260</span></li>
+      <li><b>0.35<small>%</small></b><span>largest gap between the latency model and synthesis</span></li>
+    </ul>
+
+    <figure class="fig">
+      <svg class="anim static" viewBox="0 0 900 300" role="img" aria-label="Bar chart of decode energy efficiency in tokens per joule: Alveo U50 5.94, Alveo U250 3.98, H200 GPU 1.48, Kria KV260 at least 1.10, Core Ultra 7 1.00, EPYC 7351 at least 0.50, Xeon 6530P at least 0.30">
+        <g text-anchor="end">
+          <text x="190" y="43">Alveo U50</text>
+          <text x="190" y="81">Alveo U250</text>
+          <text x="190" y="119" class="lbl">H200 GPU</text>
+          <text x="190" y="157">Kria KV260</text>
+          <text x="190" y="195" class="lbl">Core Ultra 7</text>
+          <text x="190" y="233" class="lbl">EPYC 7351</text>
+          <text x="190" y="271" class="lbl">Xeon 6530P</text>
+        </g>
+        <rect x="205" y="26" width="594" height="24" rx="3" class="cuf"/><text x="809" y="43">5.94</text>
+        <rect x="205" y="64" width="398" height="24" rx="3" class="cuf"/><text x="613" y="81">3.98</text>
+        <rect x="205" y="102" width="148" height="24" rx="3" fill="var(--muted)" fill-opacity=".5"/><text x="363" y="119" class="lbl">1.48</text>
+        <rect x="205" y="140" width="110" height="24" rx="3" class="cuf"/><text x="325" y="157">≥ 1.10</text>
+        <rect x="205" y="178" width="100" height="24" rx="3" fill="var(--muted)" fill-opacity=".5"/><text x="315" y="195" class="lbl">1.00</text>
+        <rect x="205" y="216" width="50" height="24" rx="3" fill="var(--muted)" fill-opacity=".5"/><text x="265" y="233" class="lbl">≥ 0.50</text>
+        <rect x="205" y="254" width="30" height="24" rx="3" fill="var(--muted)" fill-opacity=".5"/><text x="245" y="271" class="lbl">≥ 0.30</text>
+      </svg>
+      <figcaption>Decode efficiency in tokens per joule. FPGA designs generated by TAILOR in copper. The KV260 figure is computed from synthesis, not measured on the card.</figcaption>
+    </figure>
+
+    <p style="margin-block-start:1.5rem">The model is fine-tuned for three maintenance-log tasks. Micro-F1: <b>0.68</b> failure-mode classification, <b>0.92</b> entity recognition, <b>0.87</b> relation extraction.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Run it</h2>
+    <p>One command per board in the <a href="https://github.com/ethan-wst/TAILOR" rel="noopener">repository</a>.</p>
+    <pre class="bib">./runme.sh u50      # writes a ready-to-build project to gen/u50</pre>
+  </section>
+
+</main>
+
+<footer class="pfoot">
+  <div class="wrap mono">
+    <p>© 2026 Doh Yon Kim · Purdue ECE</p>
+    <p><a href="../../index.html">Home</a> · <a href="mailto:kim5706@purdue.edu">Email</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
