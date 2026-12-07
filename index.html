@@ -408,11 +408,12 @@ svg { display: block; }
 }
 .goalnote { color: var(--muted); margin-block: 0.5rem 1.5rem; max-inline-size: 44rem; }
 .why { display: grid; gap: 0.75rem; margin-block-start: 1.25rem; }
-.why > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; }
+.why > div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; }
 .why dt { color: var(--muted); }
 .why dd { margin: 0; }
 .why ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
 .why li { padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.9375rem; border: 1px solid var(--rule); }
+.why .place li { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .why .cause li { border-color: var(--copper); color: var(--copper); }
 @media (max-width: 40rem) { .why > div { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; } }
 .envs {
@@ -822,6 +823,8 @@ svg { display: block; }
       <div class="panel" role="tabpanel" id="ep-dc" aria-labelledby="e-dc" tabindex="0">
         <p>What I work on today: error correction for 3D-stacked DRAM (paper under review) and six patent applications on memory error correction.</p>
         <dl class="why">
+          <div><dt class="mono">Deployment</dt><dd><ul class="place"><li>Datacenter</li><li>Servers</li><li>AI accelerators</li></ul></dd></div>
+          <div><dt class="mono">Operating environment</dt><dd><ul class="place"><li>Controlled</li><li>On the ground</li></ul></dd></div>
           <div><dt class="mono">Errors come from</dt><dd><ul class="cause"><li>3D stacking</li><li>Density</li><li>Scale</li></ul></dd></div>
           <div><dt class="mono">Limited by</dt><dd><ul class="limit"><li>Latency</li><li>Area</li></ul></dd></div>
         </dl>
@@ -829,6 +832,8 @@ svg { display: block; }
       <div class="panel" role="tabpanel" id="ep-em" aria-labelledby="e-em" tabindex="0" hidden>
         <p>A possible next step. <a href="projects/uav-nas/index.html">UAV-NAS</a> and <a href="projects/tailor/index.html">TAILOR</a> already taught me to build for small boards.</p>
         <dl class="why">
+          <div><dt class="mono">Deployment</dt><dd><ul class="place"><li>Edge</li><li>Embedded</li><li>Vehicles and factories</li></ul></dd></div>
+          <div><dt class="mono">Operating environment</dt><dd><ul class="place"><li>Harsh, on the ground</li><li>Temperature</li><li>Vibration</li></ul></dd></div>
           <div><dt class="mono">Errors come from</dt><dd><ul class="cause"><li>Heat</li><li>Aging</li><li>Voltage swings</li></ul></dd></div>
           <div><dt class="mono">Limited by</dt><dd><ul class="limit"><li>Power</li><li>Area</li><li>Cost</li></ul></dd></div>
         </dl>
@@ -836,6 +841,8 @@ svg { display: block; }
       <div class="panel" role="tabpanel" id="ep-sp" aria-labelledby="e-sp" tabindex="0" hidden>
         <p>Not started. The long-term target.</p>
         <dl class="why">
+          <div><dt class="mono">Deployment</dt><dd><ul class="place"><li>On board</li><li>Satellites</li></ul></dd></div>
+          <div><dt class="mono">Operating environment</dt><dd><ul class="place"><li>Radiation</li><li>Orbit and high altitude</li></ul></dd></div>
           <div><dt class="mono">Errors come from</dt><dd><ul class="cause"><li>Radiation</li><li>Single-event upsets</li><li>Total dose</li></ul></dd></div>
           <div><dt class="mono">Limited by</dt><dd><ul class="limit"><li>No repair</li><li>Qualified parts only</li></ul></dd></div>
         </dl>
