@@ -542,6 +542,8 @@ svg { display: block; }
 }
 
 /* Path (timeline) */
+.shots { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 0.875rem; }
+.shots img { block-size: 9.5rem; inline-size: auto; max-inline-size: 100%; object-fit: cover; border-radius: 0.5rem; border: 1px solid var(--rule); display: block; }
 .path { border-inline-start: 1px solid var(--rule); margin-inline-start: 0.3125rem; }
 .path li {
   position: relative;
@@ -943,6 +945,7 @@ svg { display: block; }
           <div>
             <h3>Purdue University <span>· Ph.D., Graduate Research Assistant</span></h3>
             <p>Error correction for 3D-stacked DRAM.</p>
+            <div class="shots"><img src="assets/path/purdue-portrait.jpg" width="480" height="640" alt="Doh Yon Kim in front of the Purdue logo" loading="lazy" decoding="async"><img src="assets/path/purdue-court.jpg" width="480" height="640" alt="Talking with two friends at a pickleball net at Purdue" loading="lazy" decoding="async"></div>
           </div>
         </li>
         <li>
@@ -950,6 +953,7 @@ svg { display: block; }
           <div>
             <h3>Rebellions <span>· Hardware Engineer Intern</span></h3>
             <p>SRAM compiler and deadlock-free routing adopted for a datacenter NPU; SHA-512 accelerator with 14.2% better performance per watt than an RTX 4080.</p>
+            <div class="shots"><img src="assets/path/rebellions-team.jpg" width="1114" height="640" alt="Group photo with the Rebellions and Marvell teams" loading="lazy" decoding="async"><img src="assets/path/rebellions-award.jpg" width="480" height="640" alt="Best Intern award certificate from Rebellions, June 30, 2026" loading="lazy" decoding="async"></div>
           </div>
         </li>
         <li>
@@ -957,6 +961,7 @@ svg { display: block; }
           <div>
             <h3>KATUSA, U.S. Army <span>· Sergeant, CBRN NCOIC</span></h3>
             <p>Liaison and interpreter between U.S. defense agencies and the Republic of Korea military.</p>
+            <div class="shots"><img src="assets/path/katusa-portrait.jpg" width="640" height="640" alt="Doh Yon Kim in U.S. Army uniform" loading="lazy" decoding="async"><img src="assets/path/katusa-team.jpg" width="854" height="640" alt="Group photo with fellow KATUSA soldiers" loading="lazy" decoding="async"></div>
           </div>
         </li>
         <li>
@@ -964,6 +969,7 @@ svg { display: block; }
           <div>
             <h3>Sungkyunkwan University <span>· B.S., Undergraduate Researcher</span></h3>
             <p>FPGA acceleration for neural networks and language models in the Intelligent Signal Processing Lab.</p>
+            <div class="shots"><img src="assets/path/skku-graduation.jpg" width="360" height="640" alt="Doh Yon Kim in a graduation gown at Sungkyunkwan University" loading="lazy" decoding="async"></div>
           </div>
         </li>
       </ol>
