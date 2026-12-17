@@ -484,7 +484,7 @@ svg { display: block; }
     transition: translate 0.3s, box-shadow 0.3s;
     &:hover { translate: 0 -6px; box-shadow: 0 40px 90px -28px color-mix(in oklch, var(--die-copper) 65%, transparent), 0 0 0 1px var(--die-copper); }
   }
-  & video { display: block; inline-size: 100%; block-size: auto; }
+  & video, & img { display: block; inline-size: 100%; block-size: auto; }
   & .tag { color: var(--die-copper); }
   & h3 {
     font-family: var(--display); font-weight: 600;
@@ -899,6 +899,18 @@ svg { display: block; }
             <p>From a vector multiply to a language model on an FPGA, all in C++.</p>
             <p class="hit"><b>5<small>labs</small></b><span>open on GitHub</span></p>
             <p class="mono more"><a href="projects/hls4skku/index.html">Project page →</a><a href="https://github.com/KimDohYon/HLS4SKKU" rel="noopener">Code</a></p>
+          </div>
+        </li>
+        <li class="feat">
+          <a class="clip" href="polyswap-thermal/" aria-label="PolySwap Thermal Lab">
+            <img src="polyswap-thermal/preview.jpg" width="1440" height="900" alt="Screenshot of the PolySwap Thermal Lab: a 3D model of a nine-layer chip stack beside per-layer temperature figures" loading="lazy" decoding="async">
+          </a>
+          <div class="text">
+            <p class="mono tag">Interactive · In progress</p>
+            <h3><a href="polyswap-thermal/">PolySwap Thermal Lab</a></h3>
+            <p>How hot a DRAM die gets when it sits on top of an AI chip. Turn the stack, pick a layer, change the power.</p>
+            <p class="hit"><b>93.65<small>°C</small></b><span>peak DRAM temperature at 225 W, simulated</span></p>
+            <p class="mono more"><a href="polyswap-thermal/">Open the lab →</a></p>
           </div>
         </li>
       </ul>
